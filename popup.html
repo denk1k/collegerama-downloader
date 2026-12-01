@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Collegerama Video Downloader</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 360px;
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      color: #222;
+      background: #f7f9fb;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 15px;
+      color: #00A6D6;
+    }
+    .course {
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #00A6D6;
+      cursor: pointer;
+      padding: 0;
+      font-size: 12px;
+    }
+    .link-btn:hover { text-decoration: underline; }
+    #list {
+      max-height: 280px;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid #e0e4e8;
+      border-radius: 6px;
+      padding: 4px 0;
+      margin-bottom: 10px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-bottom: 1px solid #f0f2f5;
+      cursor: pointer;
+    }
+    .item:last-child { border-bottom: none; }
+    .item:hover { background: #f3faff; }
+    .item span {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #downloadBtn {
+      width: 100%;
+      padding: 9px 12px;
+      background: #00A6D6;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #downloadBtn:hover:not(:disabled) { background: #008cb5; }
+    #downloadBtn:disabled {
+      background: #b5dbe6;
+      cursor: not-allowed;
+    }
+    #status {
+      font-size: 12px;
+      color: #666;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid #e0e4e8;
+      border-radius: 6px;
+      line-height: 1.45;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Collegerama Downloader</h1>
+    <button id="openQueueBtn" class="link-btn">Open Queue</button>
+  </header>
+  <div id="courseLabel" class="course hidden"></div>
+  <div id="status">Scanning page for lectures...</div>
+  <div id="controls" class="hidden">
+    <div class="toolbar">
+      <span id="countLabel">0 lectures</span>
+      <span>
+        <button id="selectAllBtn" class="link-btn">All</button> /
+        <button id="selectNoneBtn" class="link-btn">None</button>
+      </span>
+    </div>
+    <div id="list"></div>
+    <button id="downloadBtn">Download Selected</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
